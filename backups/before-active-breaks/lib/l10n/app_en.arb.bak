@@ -1,0 +1,379 @@
+{
+  "@@locale": "en",
+  "appTitle": "Wiggle",
+  "@appTitle": {
+    "description": "appTitle"
+  },
+  "appDescription": "Move more, without thinking about it. Anti-sedentary reminders and micro-exercises.",
+  "@appDescription": {
+    "description": "appDescription"
+  },
+  "home": "Home",
+  "@home": {
+    "description": "home"
+  },
+  "exercise": "Exercise",
+  "@exercise": {
+    "description": "exercise"
+  },
+  "stats": "Statistics",
+  "@stats": {
+    "description": "stats"
+  },
+  "settings": "Settings",
+  "@settings": {
+    "description": "settings"
+  },
+  "startExercise": "Start Exercise",
+  "@startExercise": {
+    "description": "startExercise"
+  },
+  "skipExercise": "Skip",
+  "@skipExercise": {
+    "description": "skipExercise"
+  },
+  "completeExercise": "Complete",
+  "@completeExercise": {
+    "description": "completeExercise"
+  },
+  "moveMore": "Move more",
+  "@moveMore": {
+    "description": "moveMore"
+  },
+  "setReminder": "Set Reminder",
+  "@setReminder": {
+    "description": "setReminder"
+  },
+  "reminders": "Reminders",
+  "@reminders": {
+    "description": "reminders"
+  },
+  "language": "Language",
+  "@language": {
+    "description": "language"
+  },
+  "english": "English",
+  "@english": {
+    "description": "english"
+  },
+  "spanish": "Spanish",
+  "@spanish": {
+    "description": "spanish"
+  },
+  "french": "French",
+  "@french": {
+    "description": "french"
+  },
+  "german": "German",
+  "@german": {
+    "description": "german"
+  },
+  "italian": "Italian",
+  "@italian": {
+    "description": "italian"
+  },
+  "portuguese": "Portuguese",
+  "@portuguese": {
+    "description": "portuguese"
+  },
+  "theme": "Theme",
+  "@theme": {
+    "description": "theme"
+  },
+  "dark": "Dark",
+  "@dark": {
+    "description": "dark"
+  },
+  "light": "Light",
+  "@light": {
+    "description": "light"
+  },
+  "welcome": "Welcome",
+  "@welcome": {
+    "description": "welcome"
+  },
+  "getStarted": "Get Started",
+  "@getStarted": {
+    "description": "getStarted"
+  },
+  "dailyReminders": "Daily Reminders",
+  "@dailyReminders": {
+    "description": "dailyReminders"
+  },
+  "discreetMode": "Discreet Mode",
+  "@discreetMode": {
+    "description": "discreetMode"
+  },
+  "stepsToday": "Steps Today",
+  "@stepsToday": {
+    "description": "stepsToday"
+  },
+  "totalSteps": "Total Steps",
+  "@totalSteps": {
+    "description": "totalSteps"
+  },
+  "averageSteps": "Average Steps",
+  "@averageSteps": {
+    "description": "averageSteps"
+  },
+  "weeklyStats": "Weekly Statistics",
+  "@weeklyStats": {
+    "description": "weeklyStats"
+  },
+  "about": "About",
+  "@about": {
+    "description": "about"
+  },
+  "feedback": "Send Feedback",
+  "@feedback": {
+    "description": "feedback"
+  },
+  "privacyPolicy": "Privacy Policy",
+  "@privacyPolicy": {
+    "description": "privacyPolicy"
+  },
+  "noExercisesAvailable": "No exercises available",
+  "@noExercisesAvailable": {
+    "description": "noExercisesAvailable"
+  },
+  "congratulations": "Congratulations!",
+  "@congratulations": {
+    "description": "congratulations"
+  },
+  "exerciseCompleted": "Exercise completed successfully",
+  "@exerciseCompleted": {
+    "description": "exerciseCompleted"
+  },
+  "keepMoving": "Keep moving!",
+  "@keepMoving": {
+    "description": "keepMoving"
+  },
+  "notificationTitle": "Time to move!",
+  "@notificationTitle": {
+    "description": "notificationTitle"
+  },
+  "notificationBody": "Let's do a quick exercise together",
+  "@notificationBody": {
+    "description": "notificationBody"
+  },
+  "notifyAfter": "Notify me after...",
+  "@notifyAfter": {
+    "description": "notifyAfter"
+  },
+  "resetAfterSteps": "Reset after how many steps?",
+  "@resetAfterSteps": {
+    "description": "resetAfterSteps"
+  },
+  "workingHours": "Working Hours Schedule",
+  "@workingHours": {
+    "description": "workingHours"
+  },
+  "remindersOnlyDuringSchedule": "Reminders only arrive during this time period.",
+  "@remindersOnlyDuringSchedule": {
+    "description": "remindersOnlyDuringSchedule"
+  },
+  "activateToLimitReminders": "Enable to limit reminders to your work hours.",
+  "@activateToLimitReminders": {
+    "description": "activateToLimitReminders"
+  },
+  "start": "Start",
+  "@start": {
+    "description": "start"
+  },
+  "end": "End",
+  "@end": {
+    "description": "end"
+  },
+  "activeDays": "Active Days",
+  "@activeDays": {
+    "description": "activeDays"
+  },
+  "discreetExercisesOnly": "Discreet exercises only 🤫",
+  "@discreetExercisesOnly": {
+    "description": "discreetExercisesOnly"
+  },
+  "discreetModeDescription": "Perfect for the office: nothing flashy.",
+  "@discreetModeDescription": {
+    "description": "discreetModeDescription"
+  },
+  "forMaximumReliability": "For maximum reliability",
+  "@forMaximumReliability": {
+    "description": "forMaximumReliability"
+  },
+  "allowPermissions": "Allow Wiggle to ignore battery optimization and keep activity access enabled. On iPhone, keep the app running in the background.",
+  "@allowPermissions": {
+    "description": "allowPermissions"
+  },
+  "checkPermissions": "Check permissions",
+  "@checkPermissions": {
+    "description": "checkPermissions"
+  },
+  "unableToStartMonitoring": "Unable to start monitoring. Please check permissions.",
+  "@unableToStartMonitoring": {
+    "description": "unableToStartMonitoring"
+  },
+  "monitoring": "Monitoring",
+  "@monitoring": {
+    "description": "monitoring"
+  },
+  "enabled": "Enabled",
+  "@enabled": {
+    "description": "enabled"
+  },
+  "disabled": "Disabled",
+  "@disabled": {
+    "description": "disabled"
+  },
+  "minutes": "min",
+  "@minutes": {
+    "description": "minutes"
+  },
+  "steps": "steps",
+  "@steps": {
+    "description": "steps"
+  },
+  "switchMonitoring": "Activity Monitoring",
+  "@switchMonitoring": {
+    "description": "switchMonitoring"
+  },
+  "quickExercise": "Quick Exercise",
+  "@quickExercise": {
+    "description": "quickExercise"
+  },
+  "progress": "Progress",
+  "@progress": {
+    "description": "progress"
+  },
+  "exercises": "Exercises",
+  "@exercises": {
+    "description": "exercises"
+  },
+  "letsGo": "LET'S GO 🔥",
+  "@letsGo": {
+    "description": "letsGo"
+  },
+  "holdOn": "Hang in there, almost done! 💪",
+  "@holdOn": {
+    "description": "holdOn"
+  },
+  "wellDone": "Well done!",
+  "@wellDone": {
+    "description": "wellDone"
+  },
+  "earnedBreak": "You earned +1 break. Your body thanks you 🙌",
+  "@earnedBreak": {
+    "description": "earnedBreak"
+  },
+  "finish": "FINISH",
+  "@finish": {
+    "description": "finish"
+  },
+  "all": "All",
+  "@all": {
+    "description": "all"
+  },
+  "myProgress": "My Progress",
+  "@myProgress": {
+    "description": "myProgress"
+  },
+  "level": "Level",
+  "@level": {
+    "description": "level"
+  },
+  "maxLevelReached": "Max level reached, legend!",
+  "@maxLevelReached": {
+    "description": "maxLevelReached"
+  },
+  "badges": "Badges",
+  "@badges": {
+    "description": "badges"
+  },
+  "justMoved": "You just moved, great!",
+  "@justMoved": {
+    "description": "justMoved"
+  },
+  "badgeUnlocked": "Badge unlocked",
+  "@badgeUnlocked": {
+    "description": "badgeUnlocked"
+  },
+  "great": "Great!",
+  "@great": {
+    "description": "great"
+  },
+  "surpriseExercise": "SURPRISE EXERCISE",
+  "@surpriseExercise": {
+    "description": "surpriseExercise"
+  },
+  "chooseExercise": "CHOOSE AN EXERCISE",
+  "@chooseExercise": {
+    "description": "chooseExercise"
+  },
+  "wantToMoveNow": "Want to move now?",
+  "@wantToMoveNow": {
+    "description": "wantToMoveNow"
+  },
+  "daysStreak": "day streak",
+  "@daysStreak": {
+    "description": "daysStreak"
+  },
+  "totalBreaks": "total breaks",
+  "@totalBreaks": {
+    "description": "totalBreaks"
+  },
+  "monitoringActive": "Monitoring active",
+  "@monitoringActive": {
+    "description": "monitoringActive"
+  },
+  "monitoringPaused": "Monitoring paused",
+  "@monitoringPaused": {
+    "description": "monitoringPaused"
+  },
+  "monitoringOnDesc": "We'll alert you if you stay still too long.",
+  "@monitoringOnDesc": {
+    "description": "monitoringOnDesc"
+  },
+  "monitoringOffDesc": "Enable to receive reminders.",
+  "@monitoringOffDesc": {
+    "description": "monitoringOffDesc"
+  },
+  "unlockedCount": "unlocked",
+  "@unlockedCount": {
+    "description": "unlockedCount"
+  },
+  "breaksToNextLevel": "breaks to next level",
+  "@breaksToNextLevel": {
+    "description": "breaksToNextLevel"
+  },
+  "systemDefault": "Device language",
+  "@systemDefault": {
+    "description": "systemDefault"
+  },
+  "letsGoButton": "LET'S GO 🔥",
+  "@letsGoButton": {
+    "description": "letsGoButton"
+  },
+  "nextButton": "NEXT",
+  "@nextButton": {
+    "description": "nextButton"
+  },
+  "levelLabel": "Level",
+  "@levelLabel": {
+    "description": "levelLabel"
+  },
+  "seriesDays": "day streak",
+  "@seriesDays": {
+    "description": "seriesDays"
+  },
+  "quickMovePrompt": "Want to move now?",
+  "@quickMovePrompt": {
+    "description": "quickMovePrompt"
+  },
+  "monitoringActiveDescription": "We'll alert you if you stay still too long.",
+  "@monitoringActiveDescription": {
+    "description": "monitoringActiveDescription"
+  },
+  "monitoringPausedDescription": "Enable to receive reminders.",
+  "@monitoringPausedDescription": {
+    "description": "monitoringPausedDescription"
+  }
+}

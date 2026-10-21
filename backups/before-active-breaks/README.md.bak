@@ -1,0 +1,70 @@
+# 🤸 Wiggle — Bouge plus, sans y penser
+
+Application Flutter anti-sédentarité. Wiggle veille en arrière-plan, détecte quand tu restes trop longtemps immobile, et t'envoie une notification pour faire un micro-exercice de **moins de 10 secondes**.
+
+---
+
+## ✨ Ce qui a été construit
+
+- **Détection d'inactivité en arrière-plan** via *activity recognition* (marche / immobile) + *foreground service*. Bien plus économe en batterie que l'accéléromètre brut, et conforme aux règles du Play Store.
+- **Notification "bouge-toi"** déclenchée automatiquement après X minutes d'immobilité (réglable : 15 / 30 / 45 / 60 / 90 min).
+- **24 micro-exercices** répartis en 5 catégories (Énergie, Cardio, Posture, Détente, Discret au bureau), chacun ≤ 10 s avec compte à rebours animé.
+- **Mode discret** 🤫 : ne propose que des exercices réalisables en open space.
+- **Stats & série** : pauses totales + streak de jours consécutifs.
+- **Onboarding** en 3 écrans qui demande les permissions au bon moment.
+- **Aucun compte requis** — tout est local (`shared_preferences`). Publication simplifiée, zéro friction à l'installation.
+
+## 📂 Structure
+
+```
+lib/
+├── main.dart                      # Point d'entrée, gère le tap notification
+├── models/exercise.dart           # Modèle + catégories
+├── data/exercises.dart            # Les 24 exercices
+├── services/
+│   ├── activity_monitor.dart      # ⭐ Cœur : détection d'inactivité en background
+│   ├── notification_service.dart  # Notifications locales
+│   └── storage_service.dart       # Stats, série, réglages
+├── screens/
+│   ├── onboarding_screen.dart
+│   ├── home_screen.dart
+│   ├── exercises_list_screen.dart
+│   ├── exercise_screen.dart       # Compte à rebours + validation
+│   └── settings_screen.dart
+├── widgets/gradient_button.dart
+└── theme/app_theme.dart
+```
+
+## 🚀 Installation
+
+1. Place ces fichiers dans un projet Flutter (`flutter create wiggle` puis remplace `lib/`).
+2. Copie le `pubspec.yaml` fourni, puis :
+   ```bash
+   flutter pub get
+   ```
+3. **Android** : fusionne le `AndroidManifest.xml` fourni avec le tien (`android/app/src/main/`). Cible **`compileSdk 35`** et **`minSdk 23`** minimum.
+4. **iOS** : ajoute les clés de `ios/Runner/Info.plist.additions.xml` dans ton `Info.plist`.
+5. Lance :
+   ```bash
+   flutter run
+   ```
+
+## ⚠️ Limites plateforme (à connaître)
+
+- **Android** : fiabilité maximale si l'utilisateur autorise *« ignorer l'optimisation de batterie »* (l'app le propose). Le foreground service affiche une notification permanente — c'est imposé par Android, pas contournable.
+- **iOS** : Apple restreint fortement l'exécution continue en arrière-plan. La détection marche tant que l'app n'est pas tuée par le système. C'est une contrainte d'Apple commune à toutes les apps de ce type.
+
+## 📱 Pitch Play Store (prêt à coller)
+
+> **Wiggle — 10 secondes pour te réveiller** ⚡
+> Tu passes des heures assis sans t'en rendre compte ? Wiggle veille pour toi. Dès que tu restes trop longtemps immobile, il te propose un micro-exercice fun de moins de 10 secondes. Pas d'abonnement, pas de compte, pas de prise de tête. Juste toi, ton corps, et une série à faire grimper. 🔥
+
+**Pourquoi le nom "Wiggle" ?** Court, mémorable, positif, facile à prononcer dans toutes les langues et à trouver dans le store. Il évoque le mouvement joyeux sans culpabiliser — l'inverse d'un nom punitif.
+
+## 🛠️ Idées d'évolution
+
+- Widget écran d'accueil avec le temps assis en direct
+- Sons / vibrations personnalisables
+- Défis hebdomadaires et badges
+- Export santé (Apple Health / Google Fit)
+- Animations Lottie sur l'écran d'exercice

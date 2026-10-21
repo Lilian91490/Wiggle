@@ -1,0 +1,203 @@
+import 'dart:async';
+import 'package:flutter/material.dart';
+
+import '../generated_localizations/localized_content.dart';
+import '../models/exercise.dart';
+import '../services/badge_service.dart';
+import '../services/home_screen_widget_service.dart';
+import '../services/localization_helper.dart';
+import '../services/storage_service.dart';
+import '../theme/app_theme.dart';
+import '../widgets/gradient_button.dart';
+
+/// Écran plein affiché quand l'utilisateur lance un exercice.
+/// Compte à rebours circulaire + consigne + validation.
+class ExerciseScreen extends StatefulWidget {
+  const ExerciseScreen({super.key, required this.exercise});
+
+  final Exercise exercise;
+
+  @override
+  State<ExerciseScreen> createState() => _ExerciseScreenState();
+}
+
+class _ExerciseScreenState extends State<ExerciseScreen>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  Timer? _ticker;
+  late int _remaining;
+  bool _started = false;
+  bool _done = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _remaining = widget.exercise.durationSeconds;
+    _controller = AnimationController(
+      vsync: this,
+      duration: Duration(seconds: widget.exercise.durationSeconds),
+    );
+  }
+
+  void _start() {
+    setState(() => _started = true);
+    _controller.forward();
+    _ticker = Timer.periodic(const Duration(seconds: 1), (t) {
+      setState(() {
+        _remaining--;
+        if (_remaining <= 0) {
+          t.cancel();
+          _finish();
+        }
+      });
+    });
+  }
+
+  Future<void> _finish() async {
+    await StorageService.instance.incrementBreaks();
+    await StorageService.instance.markExerciseTried(widget.exercise.id);
+    await HomeScreenWidgetService.instance.push();
+    if (!mounted) return;
+    setState(() => _done = true);
+    Future.delayed(const Duration(milliseconds: 400), () {
+      if (mounted) BadgeService.instance.showAnyNewBadge(context);
+    });
+  }
+
+  @override
+  void dispose() {
+    _ticker?.cancel();
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ex = widget.exercise;
+    final accent = ex.category.color;
+
+    return Scaffold(
+      body: Container(
+        decoration: const BoxDecoration(gradient: WiggleTheme.bgGradient),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: _done ? _buildDone(accent) : _buildActive(ex, accent),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildActive(Exercise ex, Color accent) {
+    final lang = Localizations.localeOf(context).languageCode;
+    return Column(
+      children: [
+        Align(
+          alignment: Alignment.topRight,
+          child: IconButton(
+            icon: const Icon(Icons.close, color: WiggleTheme.textSecondary),
+            onPressed: () => Navigator.of(context).maybePop(),
+          ),
+        ),
+        const Spacer(),
+        Text(ex.emoji, style: const TextStyle(fontSize: 72)),
+        const SizedBox(height: 16),
+        Text(LocalizedContent.exerciseName(ex.id, lang),
+            style: WiggleTheme.title, textAlign: TextAlign.center),
+        const SizedBox(height: 12),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+          decoration: BoxDecoration(
+            color: accent.withValues(alpha: 0.15),
+            borderRadius: BorderRadius.circular(30),
+          ),
+          child: Text(
+            LocalizedContent.category(ex.category.name, lang),
+            style: TextStyle(color: accent, fontWeight: FontWeight.w600),
+          ),
+        ),
+        const SizedBox(height: 28),
+        Text(
+          LocalizedContent.exerciseInstruction(ex.id, lang),
+          style: WiggleTheme.body.copyWith(fontSize: 17),
+          textAlign: TextAlign.center,
+        ),
+        const Spacer(),
+        // Cercle de progression + compteur
+        SizedBox(
+          width: 180,
+          height: 180,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              SizedBox(
+                width: 180,
+                height: 180,
+                child: AnimatedBuilder(
+                  animation: _controller,
+                  builder: (_, __) => CircularProgressIndicator(
+                    value: _started ? 1 - _controller.value : 1,
+                    strokeWidth: 10,
+                    backgroundColor: WiggleTheme.surface,
+                    valueColor: AlwaysStoppedAnimation(accent),
+                  ),
+                ),
+              ),
+              Text(
+                '$_remaining',
+                style: TextStyle(
+                  fontSize: 64,
+                  fontWeight: FontWeight.w800,
+                  color: accent,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const Spacer(),
+        if (!_started)
+          GradientButton(
+            label: context.l10n.letsGo,
+            icon: Icons.play_arrow_rounded,
+            onPressed: _start,
+            gradient: LinearGradient(
+              colors: [accent, accent.withValues(alpha: 0.6)],
+            ),
+          )
+        else
+          Text(
+            context.l10n.holdOn,
+            style: WiggleTheme.body.copyWith(color: accent),
+          ),
+        const SizedBox(height: 12),
+      ],
+    );
+  }
+
+  Widget _buildDone(Color accent) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        const Text('🎉', style: TextStyle(fontSize: 90)),
+        const SizedBox(height: 20),
+        Text(context.l10n.wellDone, style: WiggleTheme.title),
+        const SizedBox(height: 12),
+        Text(
+          context.l10n.earnedBreak,
+          style: WiggleTheme.body.copyWith(fontSize: 17),
+          textAlign: TextAlign.center,
+        ),
+        const SizedBox(height: 36),
+        GradientButton(
+          label: context.l10n.finish,
+          icon: Icons.check_rounded,
+          onPressed: () => Navigator.of(context).pop(true),
+          gradient: const LinearGradient(
+            colors: [WiggleTheme.secondary, Color(0xFF04A57A)],
+          ),
+        ),
+      ],
+    );
+  }
+}

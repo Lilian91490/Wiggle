@@ -1,0 +1,168 @@
+import 'dart:math';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+
+/// Gère l'initialisation et l'envoi des notifications locales.
+///
+/// Le rappel "bouge-toi" est une notification immédiate déclenchée par le
+/// service de détection d'inactivité (voir [ActivityMonitor]).
+class NotificationService {
+  NotificationService._();
+  static final NotificationService instance = NotificationService._();
+
+  final FlutterLocalNotificationsPlugin _plugin =
+      FlutterLocalNotificationsPlugin();
+
+  static const String _channelId = 'wiggle_move_reminders';
+  static const String _channelName = 'Rappels Wiggle';
+  static const String _channelDesc =
+      'Te rappelle de bouger après une période d\'inactivité.';
+
+  /// Callback déclenché quand l'utilisateur tape la notification.
+  /// Branché sur la navigation dans main.dart.
+  void Function(String? payload)? onTapped;
+
+  bool _initialized = false;
+
+  Future<void> init() async {
+    if (_initialized) return;
+
+    const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const iosInit = DarwinInitializationSettings(
+      requestAlertPermission: false,
+      requestBadgePermission: false,
+      requestSoundPermission: false,
+    );
+
+    const settings = InitializationSettings(
+      android: androidInit,
+      iOS: iosInit,
+    );
+
+    await _plugin.initialize(
+      settings,
+      onDidReceiveNotificationResponse: (response) {
+        onTapped?.call(response.payload);
+      },
+    );
+
+    // Création du canal Android (obligatoire API 26+).
+    final androidImpl = _plugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+    await androidImpl?.createNotificationChannel(
+      const AndroidNotificationChannel(
+        _channelId,
+        _channelName,
+        description: _channelDesc,
+        importance: Importance.high,
+      ),
+    );
+
+    _initialized = true;
+  }
+
+  /// Demande les permissions (Android 13+ et iOS).
+  Future<bool> requestPermissions() async {
+    final androidImpl = _plugin.resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin>();
+    final iosImpl = _plugin.resolvePlatformSpecificImplementation<
+        IOSFlutterLocalNotificationsPlugin>();
+
+    final androidGranted =
+        await androidImpl?.requestNotificationsPermission() ?? true;
+    final iosGranted = await iosImpl?.requestPermissions(
+          alert: true,
+          badge: true,
+          sound: true,
+        ) ??
+        true;
+
+    return androidGranted && iosGranted;
+  }
+
+  // Punchlines par langue. Le service tourne dans un isolate sans accès au
+  // contexte Flutter, donc pas de context.l10n ici : traductions embarquées.
+  static const Map<String, List<String>> _punchlinesByLang = {
+    'fr': [
+      'Hop hop hop ! Ça fait un moment que tu n\'as pas bougé 🚀',
+      'Ton corps t\'appelle ! 10 secondes pour te réveiller ⚡',
+      'Pause mouvement ! Lève-toi et secoue tout ça 🤸',
+      'Trop longtemps assis 🪑 un petit wiggle te fera du bien !',
+      'Tes muscles s\'endorment 😴 Réveille-les en 10 secondes !',
+    ],
+    'en': [
+      'Hey there! You have not moved in a while 🚀',
+      'Your body is calling! 10 seconds to wake up ⚡',
+      'Movement break! Stand up and shake it off 🤸',
+      'Sitting too long a little wiggle will do you good!',
+      'Your muscles are dozing off 😴 Wake them in 10 seconds!',
+    ],
+    'es': [
+      'Eh! Hace rato que no te mueves 🚀',
+      'Tu cuerpo te llama! 10 segundos para despertar ⚡',
+      'Pausa de movimiento! Levántate y sacúdete 🤸',
+      'Demasiado tiempo sentado un poco de wiggle te vendrá bien!',
+      'Tus músculos se duermen 😴 Despiértalos en 10 segundos!',
+    ],
+    'de': [
+      'Hallo! Du hast dich eine Weile nicht bewegt 🚀',
+      'Dein Körper ruft! 10 Sekunden zum Aufwachen ⚡',
+      'Bewegungspause! Steh auf und schüttel dich 🤸',
+      'Zu lange gesessen ein bisschen Wiggle tut dir gut!',
+      'Deine Muskeln dösen ein 😴 Weck sie in 10 Sekunden!',
+    ],
+    'it': [
+      'Ehi! È da un po che non ti muovi 🚀',
+      'Il tuo corpo ti chiama! 10 secondi per svegliarti ⚡',
+      'Pausa movimento! Alzati e scuotiti 🤸',
+      'Seduto troppo a lungo un po di wiggle ti farà bene!',
+      'I tuoi muscoli si addormentano 😴 Svegliali in 10 secondi!',
+    ],
+    'pt': [
+      'Ei! Faz tempo que você não se mexe 🚀',
+      'Seu corpo está chamando! 10 segundos para acordar ⚡',
+      'Pausa de movimento! Levante e sacuda 🤸',
+      'Sentado tempo demais um pouco de wiggle vai te fazer bem!',
+      'Seus músculos estão dormindo 😴 Acorde-os em 10 segundos!',
+    ],
+  };
+
+  static const Map<String, String> _titleByLang = {
+    'fr': 'C\'est l\'heure de bouger ! 💪',
+    'en': 'Time to move! 💪',
+    'es': 'Hora de moverse! 💪',
+    'de': 'Zeit, sich zu bewegen! 💪',
+    'it': 'È ora di muoversi! 💪',
+    'pt': 'Hora de se mexer! 💪',
+  };
+
+  /// Notification immédiate quand l'inactivité est détectée.
+  /// [lang] = code langue passé par le moniteur via le data store.
+  Future<void> showMoveReminder([String lang = 'en']) async {
+    final lines = _punchlinesByLang[lang] ?? _punchlinesByLang['en']!;
+    final title = _titleByLang[lang] ?? _titleByLang['en']!;
+    final body = lines[Random().nextInt(lines.length)];
+
+    const androidDetails = AndroidNotificationDetails(
+      _channelId,
+      _channelName,
+      channelDescription: _channelDesc,
+      importance: Importance.high,
+      priority: Priority.high,
+      category: AndroidNotificationCategory.reminder,
+      styleInformation: BigTextStyleInformation(''),
+    );
+    const iosDetails = DarwinNotificationDetails(
+      interruptionLevel: InterruptionLevel.timeSensitive,
+    );
+
+    await _plugin.show(
+      100,
+      title,
+      body,
+      const NotificationDetails(android: androidDetails, iOS: iosDetails),
+      payload: 'open_exercise',
+    );
+  }
+
+  Future<void> cancelAll() => _plugin.cancelAll();
+}

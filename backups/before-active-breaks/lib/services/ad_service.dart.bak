@@ -1,0 +1,95 @@
+import 'dart:io';
+import 'package:flutter/foundation.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+
+/// Gère les publicités interstitielles (plein écran) via AdMob.
+///
+/// ⚠️ IMPORTANT — IDs DE TEST vs PRODUCTION
+/// ----------------------------------------
+/// Tant que [useTestAds] vaut true, on utilise les identifiants de test
+/// officiels de Google : tu peux cliquer dessus sans risque. Ne passe à
+/// false (et ne mets tes vrais IDs) QU'AU MOMENT du build final de release.
+/// Cliquer sur tes propres vraies pubs = bannissement du compte AdMob.
+class AdService {
+  AdService._();
+  static final AdService instance = AdService._();
+
+  /// Mets false uniquement pour le build de production avec tes vrais IDs.
+  static const bool useTestAds = true;
+
+  // ── ID de test officiel Google (interstitiel) ──
+  static const String _testInterstitialAndroid =
+      'ca-app-pub-3940256099942544/1033173712';
+  static const String _testInterstitialIos =
+      'ca-app-pub-3940256099942544/4411468910';
+
+  // ── ⬇️ REMPLACE par tes vrais Ad Unit IDs (AdMob) pour la production ──
+  static const String _prodInterstitialAndroid =
+      'ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY';
+  static const String _prodInterstitialIos =
+      'ca-app-pub-XXXXXXXXXXXXXXXX/ZZZZZZZZZZ';
+
+  String get _interstitialUnitId {
+    if (Platform.isAndroid) {
+      return useTestAds ? _testInterstitialAndroid : _prodInterstitialAndroid;
+    } else {
+      return useTestAds ? _testInterstitialIos : _prodInterstitialIos;
+    }
+  }
+
+  InterstitialAd? _interstitial;
+  bool _isLoading = false;
+
+  /// À appeler une fois au démarrage de l'app (dans main).
+  Future<void> init() async {
+    await MobileAds.instance.initialize();
+    _loadInterstitial();
+  }
+
+  void _loadInterstitial() {
+    if (_isLoading || _interstitial != null) return;
+    _isLoading = true;
+
+    InterstitialAd.load(
+      adUnitId: _interstitialUnitId,
+      request: const AdRequest(),
+      adLoadCallback: InterstitialAdLoadCallback(
+        onAdLoaded: (ad) {
+          _interstitial = ad;
+          _isLoading = false;
+
+          // Recharge automatiquement la prochaine pub après fermeture.
+          ad.fullScreenContentCallback = FullScreenContentCallback(
+            onAdDismissedFullScreenContent: (ad) {
+              ad.dispose();
+              _interstitial = null;
+              _loadInterstitial();
+            },
+            onAdFailedToShowFullScreenContent: (ad, error) {
+              ad.dispose();
+              _interstitial = null;
+              _loadInterstitial();
+            },
+          );
+        },
+        onAdFailedToLoad: (error) {
+          _isLoading = false;
+          _interstitial = null;
+          if (kDebugMode) debugPrint('Échec chargement pub: $error');
+        },
+      ),
+    );
+  }
+
+  /// Affiche la pub si elle est prête. Sinon ne fait rien (et en recharge une).
+  /// Retourne true si une pub a été affichée.
+  bool showInterstitialIfReady() {
+    final ad = _interstitial;
+    if (ad == null) {
+      _loadInterstitial();
+      return false;
+    }
+    ad.show();
+    return true;
+  }
+}

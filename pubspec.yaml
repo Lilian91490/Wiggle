@@ -1,0 +1,51 @@
+name: wiggle
+description: "Wiggle — bouge plus, sans y penser. Rappels anti-sédentarité et micro-exercices."
+publish_to: 'none'
+version: 1.0.0+4
+
+environment:
+  # Dart 3.6+ (Flutter 3.27+) requis pour Color.withValues / Switch.activeThumbColor
+  sdk: ^3.6.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  flutter_localizations:
+    sdk: flutter
+
+  intl: ^0.20.2
+
+  # Détection d'activité (marche / immobile) côté système
+  flutter_activity_recognition: ^4.0.0
+
+  # Foreground service + isolate persistant pour tourner en arrière-plan
+  flutter_foreground_task: ^8.17.0
+
+  # Notifications locales
+  flutter_local_notifications: ^18.0.1
+
+  # Persistance locale (stats, réglages) — aucun compte requis
+  shared_preferences: ^2.3.2
+
+  # Widget écran d'accueil Android (et iOS)
+  home_widget: ^0.7.0
+
+  # Podomètre système (compte les pas via le capteur dédié hardware)
+  pedometer: ^4.0.2
+
+  google_mobile_ads: ^5.2.0
+  
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  generate: true
+  uses-material-design: true
+  # Décommente si tu ajoutes des animations Lottie :
+  # assets:
+  #   - assets/animations/
