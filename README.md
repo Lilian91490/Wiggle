@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Wiggle — pauses actives
 
 Application Flutter existante enrichie le 21 octobre 2026.
@@ -29,3 +30,6 @@ Nouveaux contenus : français et anglais, secours anglais dans les autres langue
 Le dossier initial ne contenait pas de dépôt Git. Une copie des fichiers avant intervention est disponible dans `backups/before-active-breaks/` (extensions `.bak`).
 
 Les intégrations natives de détection, notifications et publicité nécessitent une recette sur appareil. Les détails et éléments restant avant publication sont indiqués dans la feuille de route.
+=======
+# Wiggle
+>>>>>>> e82ee30dfb3541823eca15b009431767238f35e2
