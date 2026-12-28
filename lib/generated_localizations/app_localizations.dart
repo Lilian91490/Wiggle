@@ -304,6 +304,12 @@ abstract class AppLocalizations {
   /// **'Privacy Policy'**
   String get privacyPolicy;
 
+  /// No description provided for @privacyPolicyOpenError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the privacy policy. Please try again later.'**
+  String get privacyPolicyOpenError;
+
   /// noExercisesAvailable
   ///
   /// In en, this message translates to:

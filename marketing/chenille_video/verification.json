@@ -1,0 +1,18 @@
+[
+  {
+    "file": "Wiggle_chenille_43s_social.mp4",
+    "seconds": 43.0,
+    "frames_decoded": 1032,
+    "audio_seconds": 43.0,
+    "audio_rms": 0.10465201735496521,
+    "size_mb": 2.51
+  },
+  {
+    "file": "Wiggle_chenille_43s_linkedin.mp4",
+    "seconds": 43.0,
+    "frames_decoded": 1032,
+    "audio_seconds": 43.0,
+    "audio_rms": 0.10421290993690491,
+    "size_mb": 2.51
+  }
+]

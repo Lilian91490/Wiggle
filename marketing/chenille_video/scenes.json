@@ -1,0 +1,74 @@
+[
+  {
+    "start": 0,
+    "end": 3,
+    "voice": "Ton agenda bouge. Et toi ?",
+    "title": [
+      "Ton agenda bouge.",
+      "Et toi ?"
+    ]
+  },
+  {
+    "start": 3,
+    "end": 10,
+    "voice": "Trop de temps assis est associé à plus de risques cardiovasculaires et de diabète de type deux.",
+    "title": [
+      "La sédentarité,",
+      "ça compte."
+    ]
+  },
+  {
+    "start": 10,
+    "end": 14,
+    "voice": "Stop, on bouge ! Pas de burpees au bureau.",
+    "title": [
+      "Stop, on bouge !",
+      "Mode discret activé."
+    ]
+  },
+  {
+    "start": 14,
+    "end": 20,
+    "voice": "Serre doucement les fessiers trois secondes. Relâche trois secondes. Respire normalement.",
+    "title": [
+      "Contracte doucement.",
+      "Puis relâche."
+    ]
+  },
+  {
+    "start": 20,
+    "end": 25,
+    "voice": "Monte légèrement les épaules, puis relâche. Ton collègue continue son tableur.",
+    "title": [
+      "Un petit mouvement.",
+      "En toute discrétion."
+    ]
+  },
+  {
+    "start": 25,
+    "end": 30,
+    "voice": "Et quand tu peux, complète avec deux minutes de marche.",
+    "title": [
+      "Quand tu peux,",
+      "quelques pas aussi."
+    ]
+  },
+  {
+    "start": 30,
+    "end": 37,
+    "voice": "Avec Wiggle : des défis, une série à construire et des petites victoires à collectionner.",
+    "title": [
+      "Une pause.",
+      "Une petite victoire."
+    ]
+  },
+  {
+    "start": 37,
+    "end": 43,
+    "voice": "Fais une place au mouvement. Télécharge Wiggle, lien dans la bio. Ta première pause t’attend.",
+    "title": [
+      "Fais une place",
+      "au mouvement."
+    ]
+  }
+]

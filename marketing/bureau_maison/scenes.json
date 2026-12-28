@@ -1,0 +1,11 @@
+[
+ {"start":0,"end":3,"voice":"Ton agenda bouge plus que toi ?","title":["Ton agenda bouge.","Et toi ?"]},
+ {"start":3,"end":6,"voice":"On change ça. À ta façon !","title":["On change ça.","À ta façon !"]},
+ {"start":6,"end":10,"voice":"Au bureau : contractions douces, petits mouvements…","title":["Au bureau,","incognito."]},
+ {"start":10,"end":13,"voice":"Ton collègue ? Toujours sur Excel.","title":["Ton collègue ?","Toujours sur Excel."]},
+ {"start":13,"end":18,"voice":"À la maison : squats, étirements et cardio adapté.","title":["À la maison,","prends plus de place."]},
+ {"start":18,"end":23,"voice":"Plus de cinquante exercices pour varier les pauses et casser la routine.","title":["Plus de 50 exercices.","Change de mouvement."]},
+ {"start":23,"end":28,"voice":"Discret ici. Plus dynamique là. C’est toi qui choisis.","title":["Discret ici.","Dynamique là."]},
+ {"start":28,"end":34,"voice":"Une pause réalisée, une petite victoire. Des défis, une série… et l’envie de revenir.","title":["Une pause réalisée.","Une petite victoire."]},
+ {"start":34,"end":40,"voice":"Bureau ou maison : fais une place au mouvement. Télécharge Wiggle, lien dans la bio.","title":["Bureau ou maison,","fais une place au mouvement."]}
+]

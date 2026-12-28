@@ -1,3 +1,5 @@
+import '../data/badges.dart';
+import 'engagement.dart';
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -34,22 +36,87 @@ class StorageService {
   // ── Pauses ────────────────────────────────────────────────
   int get totalBreaks => _prefs.getInt(_kTotalBreaks) ?? 0;
 
-  Future<void> incrementBreaks(
-      {int seconds = 0, bool active = false, DateTime? at}) async {
+  Future<BreakReward> incrementBreaks(
+      {int seconds = 0,
+      bool active = false,
+      bool discreet = false,
+      String exerciseId = '',
+      DateTime? at}) async {
     final now = at ?? DateTime.now();
     await _prefs.setInt(_kTotalBreaks, totalBreaks + 1);
-    await _updateStreak(now);
+    final shieldUsed = await _updateStreak(now);
     final history = _history;
     final key = _dayKey(now);
     final day = history[key] ?? <String, dynamic>{};
     day['breaks'] = (day['breaks'] as int? ?? 0) + 1;
     day['seconds'] = (day['seconds'] as int? ?? 0) + seconds;
     day['active'] = (day['active'] as int? ?? 0) + (active ? 1 : 0);
+    final previousXp = totalXp;
+    int earned = 0;
+    bool missionCompleted = false;
+    if (seconds >= 60 && exerciseId.isNotEmpty) {
+      final qualified = (day['qualified'] as int? ?? 0) + 1;
+      day['qualified'] = qualified;
+      if (qualified <= 6) earned += 10;
+      final ids = Set<String>.from(day['exercises'] as List? ?? [])
+        ..add(exerciseId);
+      day['exercises'] = ids.toList();
+      final periods = Set<String>.from(day['periods'] as List? ?? [])
+        ..add(now.hour < 12 ? 'am' : 'pm');
+      day['periods'] = periods.toList();
+      if (discreet && now.hour < 14) {
+        day['discreetBefore14'] = (day['discreetBefore14'] as int? ?? 0) + 1;
+      }
+      if (DailyMission.forDay(now, day).complete &&
+          day['missionAwarded'] != true) {
+        earned += 20;
+        day['missionAwarded'] = true;
+        missionCompleted = true;
+      }
+      final counts = exerciseCounts;
+      counts[exerciseId] = (counts[exerciseId] ?? 0) + 1;
+      await _prefs.setString('exercise_counts', jsonEncode(counts));
+    }
+    day['xp'] = (day['xp'] as int? ?? 0) + earned;
+    await _prefs.setInt('growth_xp', previousXp + earned);
     history[key] = day;
     // Keep a bounded local journal; historical totals are preserved separately.
     final cutoff = DateTime(now.year, now.month, now.day - 90);
-    history.removeWhere((key, _) => DateTime.parse(key).isBefore(cutoff));
+    history.removeWhere((key, _) {
+      final parts = key.split('-').map(int.parse).toList();
+      return DateTime(parts[0], parts[1], parts[2]).isBefore(cutoff);
+    });
     await _prefs.setString('break_history_v1', jsonEncode(history));
+    return BreakReward(
+        xp: earned,
+        missionCompleted: missionCompleted,
+        levelUp: Levels.compute(totalBreaks).level >
+            Levels.compute(totalBreaks - 1).level,
+        shieldUsed: shieldUsed);
+  }
+
+  int get totalXp => _prefs.getInt('growth_xp') ?? 0;
+  Map<String, int> get exerciseCounts => Map<String, int>.from(
+      jsonDecode(_prefs.getString('exercise_counts') ?? '{}') as Map);
+  int badgeProgress(BodyBadge badge) =>
+      badge.exercises.fold(0, (sum, id) => sum + (exerciseCounts[id] ?? 0));
+  DailyMission missionAt(DateTime now) => DailyMission.forDay(
+      now, Map<String, dynamic>.from(_history[_dayKey(now)] ?? {}));
+  DailyMission get todayMission => missionAt(DateTime.now());
+  int get shields => _prefs.getInt('streak_shields') ?? 1;
+  List<String> get protectedDays =>
+      _prefs.getStringList('protected_days') ?? [];
+  String _weekKey(DateTime now) =>
+      _dayKey(DateTime(now.year, now.month, now.day - now.weekday + 1));
+  bool canClaimShield(DateTime now) =>
+      shields == 0 &&
+      activeDaysThisWeek(now) >= 4 &&
+      _prefs.getString('shield_claim_week') != _weekKey(now);
+  Future<void> claimShield([DateTime? at]) async {
+    final now = at ?? DateTime.now();
+    if (!canClaimShield(now)) return;
+    await _prefs.setString('shield_claim_week', _weekKey(now));
+    await _prefs.setInt('streak_shields', 1);
   }
 
   Map<String, dynamic> get _history => Map<String, dynamic>.from(
@@ -108,7 +175,9 @@ class StorageService {
   int streakAt(DateTime now) {
     final last = _prefs.getString(_kLastActiveDay);
     final yesterday = _dayKey(DateTime(now.year, now.month, now.day - 1));
-    return last == _dayKey(now) || last == yesterday
+    final recoverable = shields > 0 &&
+        last == _dayKey(DateTime(now.year, now.month, now.day - 2));
+    return last == _dayKey(now) || last == yesterday || recoverable
         ? _prefs.getInt(_kStreak) ?? 0
         : 0;
   }
@@ -118,15 +187,22 @@ class StorageService {
           ? _prefs.getInt('best_streak')!
           : (_prefs.getInt(_kStreak) ?? 0);
 
-  Future<void> _updateStreak(DateTime now) async {
+  Future<bool> _updateStreak(DateTime now) async {
     final today = _dayKey(now);
     final last = _prefs.getString(_kLastActiveDay);
 
-    if (last == today) return; // déjà compté aujourd'hui
+    if (last == today) return false; // déjà compté aujourd'hui
 
     final previousBest = bestStreak;
     final yesterday = _dayKey(DateTime(now.year, now.month, now.day - 1));
-    if (last == yesterday) {
+    final protected = shields > 0 &&
+        last == _dayKey(DateTime(now.year, now.month, now.day - 2));
+    if (protected) {
+      await _prefs.setInt('streak_shields', shields - 1);
+      await _prefs
+          .setStringList('protected_days', [...protectedDays, yesterday]);
+    }
+    if (last == yesterday || protected) {
       await _prefs.setInt(_kStreak, (_prefs.getInt(_kStreak) ?? 0) + 1);
     } else {
       await _prefs.setInt(_kStreak, 1); // série rompue → repart à 1
@@ -134,6 +210,7 @@ class StorageService {
     await _prefs.setString(_kLastActiveDay, today);
     await _prefs.setInt(
         'best_streak', previousBest > bestStreak ? previousBest : bestStreak);
+    return protected;
   }
 
   String _dayKey(DateTime d) => '${d.year}-${d.month}-${d.day}';

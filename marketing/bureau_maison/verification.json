@@ -1,0 +1,22 @@
+[
+  {
+    "file": "Wiggle_bureau_maison_40s_social.mp4",
+    "frames": 960,
+    "fps": 24.0,
+    "width": 1080.0,
+    "height": 1920.0,
+    "duration": 40.0,
+    "audio_duration": 40.0,
+    "audio_rms": 0.10573533177375793
+  },
+  {
+    "file": "Wiggle_bureau_maison_40s_linkedin.mp4",
+    "frames": 960,
+    "fps": 24.0,
+    "width": 1080.0,
+    "height": 1920.0,
+    "duration": 40.0,
+    "audio_duration": 40.0,
+    "audio_rms": 0.1062934622168541
+  }
+]

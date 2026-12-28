@@ -1,0 +1,20 @@
+[
+  {
+    "file": "01_reunions.mp4",
+    "duration_seconds": 16.0,
+    "decoded_frames": 384,
+    "bytes": 519608
+  },
+  {
+    "file": "02_open_space.mp4",
+    "duration_seconds": 16.0,
+    "decoded_frames": 384,
+    "bytes": 514089
+  },
+  {
+    "file": "03_petites_victoires.mp4",
+    "duration_seconds": 16.0,
+    "decoded_frames": 384,
+    "bytes": 454308
+  }
+]

@@ -50,15 +50,17 @@ class _GradientButtonState extends State<GradientButton> {
                 Icon(widget.icon, color: Colors.white, size: 24),
                 const SizedBox(width: 10),
               ],
-              Text(
+              Flexible(
+                  child: Text(
                 widget.label,
+                textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w800,
                   color: Colors.white,
                   letterSpacing: 0.3,
                 ),
-              ),
+              )),
             ],
           ),
         ),

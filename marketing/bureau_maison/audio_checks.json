@@ -1,0 +1,47 @@
+[
+  {
+    "scene": 0,
+    "original_seconds": 2.0839909297052155,
+    "speed": 1
+  },
+  {
+    "scene": 1,
+    "original_seconds": 2.7254421768707484,
+    "speed": 1
+  },
+  {
+    "scene": 2,
+    "original_seconds": 3.2433106575963717,
+    "speed": 1
+  },
+  {
+    "scene": 3,
+    "original_seconds": 3.1052154195011337,
+    "speed": 1.1090055069646907
+  },
+  {
+    "scene": 4,
+    "original_seconds": 3.532562358276644,
+    "speed": 1
+  },
+  {
+    "scene": 5,
+    "original_seconds": 4.025170068027211,
+    "speed": 1
+  },
+  {
+    "scene": 6,
+    "original_seconds": 4.868027210884354,
+    "speed": 1.0141723356009071
+  },
+  {
+    "scene": 7,
+    "original_seconds": 6.17047619047619,
+    "speed": 1.0638752052545155
+  },
+  {
+    "scene": 8,
+    "original_seconds": 5.360544217687075,
+    "speed": 1
+  }
+]

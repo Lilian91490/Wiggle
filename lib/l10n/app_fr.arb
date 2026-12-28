@@ -33,6 +33,7 @@
   "about": "À Propos",
   "feedback": "Envoyer un Commentaire",
   "privacyPolicy": "Politique de Confidentialité",
+  "privacyPolicyOpenError": "Impossible d’ouvrir la politique de confidentialité. Réessaie plus tard.",
   "noExercisesAvailable": "Aucun exercice disponible",
   "congratulations": "Félicitations!",
   "exerciseCompleted": "Exercice complété avec succès",

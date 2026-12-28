@@ -1,3 +1,5 @@
+import '../services/engagement.dart';
+import '../services/break_content.dart';
 import '../widgets/reward_card.dart';
 import '../widgets/habit_card.dart';
 import 'package:flutter/material.dart';
@@ -109,6 +111,27 @@ class _ProgressScreenState extends State<ProgressScreen> {
               const SizedBox(height: 28),
               const HabitCard(),
               RewardCard(onChanged: () => setState(() {})),
+              Text(
+                  breakText(context, 'Ta collection mouvement',
+                      'Your movement collection'),
+                  style: WiggleTheme.heading),
+              Text(breakText(
+                  context,
+                  'Des badges de pratique, pas une évaluation de santé.',
+                  'Practice badges, not a health assessment.')),
+              ...bodyBadges.map((b) {
+                final count = s.badgeProgress(b);
+                return ListTile(
+                  leading: Text(count >= b.target ? b.emoji : '🔒',
+                      style: const TextStyle(fontSize: 28)),
+                  title: Text(lang == 'fr' ? b.fr : b.en),
+                  subtitle: Text('${count.clamp(0, b.target)} / ${b.target}'),
+                  trailing: count >= b.target
+                      ? const Icon(Icons.check_circle,
+                          color: WiggleTheme.secondary)
+                      : null,
+                );
+              }),
               Text(context.l10n.badges, style: WiggleTheme.heading),
               const SizedBox(height: 14),
 

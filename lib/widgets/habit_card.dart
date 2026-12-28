@@ -14,6 +14,7 @@ class _HabitCardState extends State<HabitCard> {
   Widget build(BuildContext context) {
     final s = StorageService.instance;
     final days = s.activeDaysThisWeek();
+    final mission = s.todayMission;
     return Card(
       color: s.gardenSelected ? const Color(0xFF153C32) : WiggleTheme.surface,
       child: Padding(
@@ -24,6 +25,51 @@ class _HabitCardState extends State<HabitCard> {
                   context, '🌱 Tes petits objectifs', '🌱 Your small goals'),
               style: WiggleTheme.heading),
           const SizedBox(height: 12),
+          Text('${s.totalXp} XP · 🛡️ ${s.shields}/1',
+              style: WiggleTheme.heading),
+          Text(
+              breakText(
+                  context,
+                  'Les XP récompensent les pauses guidées. Les niveaux suivent toutes tes pauses.',
+                  'XP rewards guided breaks. Levels track all your breaks.'),
+              style: WiggleTheme.body),
+          Text(
+              breakText(
+                  context,
+                  'Un bouclier conserve ta série si tu reviens après un seul jour manqué. Le jour protégé ne compte pas comme actif.',
+                  'A shield preserves your streak when you return after one missed day. A protected day is not an active day.'),
+              style: WiggleTheme.body),
+          if (s.protectedDays.isNotEmpty)
+            Text(breakText(
+                context,
+                'Dernier jour protégé : ${s.protectedDays.last}',
+                'Last protected day: ${s.protectedDays.last}')),
+          if (s.canClaimShield(DateTime.now()))
+            TextButton(
+                onPressed: () async {
+                  await s.claimShield();
+                  if (mounted) setState(() {});
+                },
+                child: Text(breakText(context, 'Récupérer mon bouclier gratuit',
+                    'Claim my free shield'))),
+          const Divider(height: 24),
+          Text(
+              mission
+                  .title(Localizations.localeOf(context).languageCode == 'fr'),
+              style: WiggleTheme.heading),
+          Text(
+              '${mission.progress.clamp(0, mission.target)} / ${mission.target} · +20 XP'),
+          if (mission.complete)
+            Text(breakText(
+                context,
+                '✨ Défi réussi. Reviens demain pour le prochain.',
+                '✨ Mission complete. Come back tomorrow for the next one.'))
+          else if (mission.kind == 0 && DateTime.now().hour >= 14)
+            Text(breakText(
+                context,
+                'Ce défi est terminé pour aujourd’hui. Tes autres pauses comptent toujours.',
+                'This mission has ended today. Your other breaks still count.')),
+          const Divider(height: 24),
           Text(breakText(
               context,
               'Aujourd’hui : ${s.todayBreaks} / ${s.dailyGoal} pauses',

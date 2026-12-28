@@ -109,6 +109,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get privacyPolicy => 'Datenschutzrichtlinie';
 
   @override
+  String get privacyPolicyOpenError =>
+      'Die Datenschutzerklärung konnte nicht geöffnet werden. Bitte versuche es später erneut.';
+
+  @override
   String get noExercisesAvailable => 'Keine Übungen verfügbar';
 
   @override

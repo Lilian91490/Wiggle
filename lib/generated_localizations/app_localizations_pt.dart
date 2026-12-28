@@ -109,6 +109,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get privacyPolicy => 'Política de Privacidade';
 
   @override
+  String get privacyPolicyOpenError =>
+      'Não foi possível abrir a política de privacidade. Tente novamente mais tarde.';
+
+  @override
   String get noExercisesAvailable => 'Nenhum exercício disponível';
 
   @override

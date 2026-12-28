@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../generated_localizations/app_localizations.dart';
 import '../services/activity_monitor.dart';
@@ -16,6 +18,9 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
+  static final Uri _privacyPolicyUri =
+      Uri.parse('https://lilian91490.github.io/Wiggle/privacy-policy.html');
+
   late int _minutes;
   late int _steps;
   late bool _discreetOnly;
@@ -122,6 +127,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   String _fmt(TimeOfDay t) =>
       '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+
+  Future<void> _openPrivacyPolicy() async {
+    try {
+      final opened = await launchUrl(
+        _privacyPolicyUri,
+        mode: LaunchMode.externalApplication,
+      );
+      if (!opened) _showPrivacyPolicyError();
+    } on PlatformException {
+      _showPrivacyPolicyError();
+    }
+  }
+
+  void _showPrivacyPolicyError() {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(context.l10n.privacyPolicyOpenError)),
+    );
+  }
 
   Future<void> _showLanguagePicker() async {
     final l10n = AppLocalizations.of(context)!;
@@ -460,6 +484,33 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           color: WiggleTheme.textSecondary),
                     ],
                   ),
+                ),
+              ),
+
+              const SizedBox(height: 20),
+
+              Container(
+                decoration: BoxDecoration(
+                  color: WiggleTheme.surface,
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                child: ListTile(
+                  leading: const Icon(
+                    Icons.privacy_tip_outlined,
+                    color: WiggleTheme.accent,
+                  ),
+                  title: Text(
+                    l10n.privacyPolicy,
+                    style: const TextStyle(
+                      color: WiggleTheme.textPrimary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  trailing: const Icon(
+                    Icons.open_in_new_rounded,
+                    color: WiggleTheme.textSecondary,
+                  ),
+                  onTap: _openPrivacyPolicy,
                 ),
               ),
 

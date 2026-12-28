@@ -33,6 +33,7 @@
   "about": "Über",
   "feedback": "Feedback Senden",
   "privacyPolicy": "Datenschutzrichtlinie",
+  "privacyPolicyOpenError": "Die Datenschutzerklärung konnte nicht geöffnet werden. Bitte versuche es später erneut.",
   "noExercisesAvailable": "Keine Übungen verfügbar",
   "congratulations": "Glückwunsch!",
   "exerciseCompleted": "Übung erfolgreich abgeschlossen",

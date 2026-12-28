@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+import '../services/engagement.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 
@@ -31,6 +33,7 @@ class _ExerciseScreenState extends State<ExerciseScreen>
   bool _done = false;
   bool _paused = false;
   bool _saving = false;
+  BreakReward _reward = const BreakReward();
 
   @override
   void initState() {
@@ -44,7 +47,7 @@ class _ExerciseScreenState extends State<ExerciseScreen>
   }
 
   void _start() {
-    if (_remaining <= 0) return;
+    if (_remaining <= 0 || (_started && !_paused)) return;
     setState(() {
       _started = true;
       _paused = false;
@@ -77,20 +80,23 @@ class _ExerciseScreenState extends State<ExerciseScreen>
   Future<void> _finish() async {
     if (_saving || _done) return;
     setState(() => _saving = true);
-    await StorageService.instance.incrementBreaks(
+    _reward = await StorageService.instance.incrementBreaks(
       seconds: widget.exercise.durationSeconds,
       active: widget.exercise.breaksSitting,
+      discreet: widget.exercise.discreet,
+      exerciseId: widget.exercise.id,
     );
     await StorageService.instance.markExerciseTried(widget.exercise.id);
     // Native integrations must not prevent saving a completed break.
-    try {
-      await HomeScreenWidgetService.instance.push();
-    } catch (_) {}
+    unawaited(HomeScreenWidgetService.instance.push());
     try {
       FlutterForegroundTask.sendDataToTask('break_completed');
     } catch (_) {}
     if (!mounted) return;
     setState(() => _done = true);
+    if (!MediaQuery.of(context).disableAnimations) {
+      unawaited(HapticFeedback.lightImpact());
+    }
     Future.delayed(const Duration(milliseconds: 400), () {
       if (mounted) BadgeService.instance.showAnyNewBadge(context);
     });
@@ -242,10 +248,19 @@ class _ExerciseScreenState extends State<ExerciseScreen>
   }
 
   Widget _buildDone(Color accent) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
+    return ListView(
+      key: const ValueKey('completed-break'),
       children: [
-        const Text('🎉', style: TextStyle(fontSize: 90)),
+        TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0.7, end: 1),
+          duration: Duration(
+              milliseconds: MediaQuery.of(context).disableAnimations ? 0 : 450),
+          curve: Curves.easeOutBack,
+          builder: (_, value, child) =>
+              Transform.scale(scale: value, child: child),
+          child:
+              const Center(child: Text('🎉', style: TextStyle(fontSize: 90))),
+        ),
         const SizedBox(height: 20),
         Text(context.l10n.wellDone, style: WiggleTheme.title),
         const SizedBox(height: 12),
@@ -257,7 +272,44 @@ class _ExerciseScreenState extends State<ExerciseScreen>
           style: WiggleTheme.body.copyWith(fontSize: 17),
           textAlign: TextAlign.center,
         ),
-        const SizedBox(height: 36),
+        const SizedBox(height: 18),
+        Text('+${_reward.xp} XP',
+            style: WiggleTheme.title, textAlign: TextAlign.center),
+        if (_reward.missionCompleted)
+          Text(
+              breakText(
+                  context,
+                  '✨ Défi du jour réussi ! Bonus inclus : 20 XP.',
+                  '✨ Daily mission complete! Includes 20 bonus XP.'),
+              textAlign: TextAlign.center),
+        if (_reward.levelUp)
+          Text(
+              breakText(
+                  context,
+                  '🚀 Nouveau niveau ! Ta régularité prend forme.',
+                  '🚀 Level up! Your consistency is growing.'),
+              textAlign: TextAlign.center),
+        if (_reward.shieldUsed)
+          Text(
+              breakText(context, '🛡️ Hier protégé. Aucune activité inventée.',
+                  '🛡️ Yesterday protected. No activity credit added.'),
+              textAlign: TextAlign.center),
+        const SizedBox(height: 12),
+        Text(
+            breakText(
+                context,
+                [
+                  'Une pause pour toi. Et une de plus dans ton histoire.',
+                  'Petit mouvement, belle régularité.',
+                  'Tu viens de faire une place au mouvement.'
+                ][StorageService.instance.totalBreaks % 3],
+                [
+                  'A moment for you. Another step in your story.',
+                  'Small movement, steady progress.',
+                  'You just made room for movement.'
+                ][StorageService.instance.totalBreaks % 3]),
+            textAlign: TextAlign.center),
+        const SizedBox(height: 24),
         GradientButton(
           label: context.l10n.finish,
           icon: Icons.check_rounded,

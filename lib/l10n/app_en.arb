@@ -132,6 +132,7 @@
   "@privacyPolicy": {
     "description": "privacyPolicy"
   },
+  "privacyPolicyOpenError": "Could not open the privacy policy. Please try again later.",
   "noExercisesAvailable": "No exercises available",
   "@noExercisesAvailable": {
     "description": "noExercisesAvailable"

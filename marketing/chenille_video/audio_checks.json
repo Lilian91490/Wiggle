@@ -1,0 +1,42 @@
+[
+  {
+    "scene": 0,
+    "original_duration": 2.713015873015873,
+    "speed": 1
+  },
+  {
+    "scene": 1,
+    "original_duration": 4.942448979591837,
+    "speed": 1
+  },
+  {
+    "scene": 2,
+    "original_duration": 3.6108390022675736,
+    "speed": 1
+  },
+  {
+    "scene": 3,
+    "original_duration": 6.1499319727891155,
+    "speed": 1.0695533865720201
+  },
+  {
+    "scene": 4,
+    "original_duration": 5.224716553287982,
+    "speed": 1.0999403270079962
+  },
+  {
+    "scene": 5,
+    "original_duration": 3.1449433106575966,
+    "speed": 1
+  },
+  {
+    "scene": 6,
+    "original_duration": 5.211927437641723,
+    "speed": 1
+  },
+  {
+    "scene": 7,
+    "original_duration": 6.331383219954649,
+    "speed": 1.1011101252095041
+  }
+]

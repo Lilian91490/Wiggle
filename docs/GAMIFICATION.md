@@ -1,5 +1,7 @@
 # Engagement et parcours utilisateur
 
+Mise à jour du 28 octobre : voir [la spécification consolidée](EXPERIENCE_PRODUIT.md), qui fait foi pour les nouvelles règles de bouclier, XP, missions et collection.
+
 ## Objectif produit
 
 Aider à répéter des pauses réparties dans la journée. Ne pas maximiser le temps passé devant l’écran. Fogg (motivation, facilité, déclencheur) sert de cadre de conception, pas de preuve clinique d’efficacité : https://www.behaviormodel.org/home
@@ -18,8 +20,8 @@ Aider à répéter des pauses réparties dans la journée. Ne pas maximiser le t
 ## Règles et persistance
 
 - Les jours de la série sont des jours calendaires consécutifs. L’objectif quotidien n’est pas une condition pour garder sa série : une pause confirmée suffit.
-- Plusieurs pauses le même jour n’ajoutent qu’un jour de série. La série affichée expire après une journée entière sans pause. Le record est conservé : les badges de série restent acquis.
-- Les niveaux et les douze badges historiques sont conservés. Les niveaux dépendent du total de pauses, sans multiplicateur publicitaire. La refonte vers des points plafonnés reste une évolution, afin de ne pas changer rétroactivement les niveaux existants.
+- Plusieurs pauses le même jour n’ajoutent qu’un jour de série. Sans bouclier, la série affichée expire après une journée entière sans pause ; avec un bouclier, une reprise après un seul jour manqué reste possible. Le record est conservé : les badges de série restent acquis.
+- Les niveaux et les douze badges historiques sont conservés. Les niveaux dépendent du total de pauses, sans multiplicateur publicitaire. Un score XP distinct, plafonné à 80 par jour, est ajouté sans modifier les niveaux historiques.
 - Le journal journalier est local, borné à environ 90 jours. Les totaux historiques, exercices essayés et badges vus restent préservés. Les anciens totaux ne sont pas inventés rétroactivement dans le journal.
 - Les minutes guidées et pauses debout sont déclaratives. Les mouvements assis peuvent alimenter l’habitude sans être classés comme pauses debout.
 - Le décor ne modifie jamais les statistiques d’activité.
@@ -30,8 +32,8 @@ Respect des horaires et jours existants, maximum quatre rappels par jour ; arrê
 
 ## Suite du plan produit
 
-- Ajouter un objectif de répartition matin/après-midi et une personnalisation progressive après une semaine.
-- Proposer des jours de repos choisis et un joker gratuit si l’on introduit une protection de série. Ne pas vendre un faux jour d’activité.
+- La répartition matin/après-midi est une des missions tournantes implémentées. Une personnalisation progressive reste une évolution.
+- Le bouclier gratuit est implémenté pour un seul jour manqué ; les jours de repos personnalisés restent une évolution.
 - Tester un rappel reportable et un mode réunion explicite. L’intégration agenda n’est pas implémentée.
 - Pour les personnes ne pouvant pas se lever, prévoir un parcours adapté et une métrique pertinente sans présenter les mouvements assis comme inutiles.
 - Si un cercle social est ajouté, partage volontaire et défi collectif de régularité, sans classement de performance physique.
